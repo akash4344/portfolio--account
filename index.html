@@ -1,0 +1,559 @@
+DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bishnu Kumar Baniya | Data Science Portfolio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons for aesthetic -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #0D1117; /* Deep Dark Background */
+            --color-accent: #00FFFF; /* Electric Blue Cyan */
+            --color-glow: #008888; /* Subtle Glow Color */
+            --glass-bg: rgba(255, 255, 255, 0.05); /* Semi-transparent white for glassmorphism */
+            --border-glow: 0 0 5px var(--color-accent), 0 0 15px var(--color-glow);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-primary);
+            color: #E2E8F0; /* Light text */
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Custom Glow Utility Classes */
+        .text-glow {
+            text-shadow: 0 0 5px var(--color-accent), 0 0 10px var(--color-glow);
+        }
+        
+        .border-glow-md {
+            box-shadow: var(--border-glow);
+            border-color: var(--color-accent);
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-card {
+            background-color: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+            transform: translateY(-5px);
+        }
+
+        /* Pulsating CTA Button */
+        .cta-pulse {
+            position: relative;
+            animation: pulse-border 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+        }
+        @keyframes pulse-border {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0, 255, 255, 0.7); }
+            50% { box-shadow: 0 0 0 15px rgba(0, 255, 255, 0); }
+        }
+
+        /* Animation for Scroll Indicator */
+        .scroll-bounce {
+            animation: bounce-y 1.5s infinite;
+        }
+        @keyframes bounce-y {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Neural Network Background (Pure CSS) */
+        .neural-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+                radial-gradient(circle at 90% 80%, rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+                radial-gradient(circle at 50% 50%, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: move-bg 120s linear infinite;
+        }
+        @keyframes move-bg {
+            from { background-position: 0 0; }
+            to { background-position: 5000px 5000px; }
+        }
+
+        /* Timeline Styling */
+        .timeline-line {
+            position: absolute;
+            width: 2px;
+            background-color: var(--color-accent);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        /* Mobile adjustment for timeline */
+        @media (max-width: 768px) {
+            .timeline-line {
+                left: 20px;
+            }
+            .timeline-item-right {
+                margin-left: 50px;
+            }
+        }
+        
+        /* Scroll Animation States */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navbar (Minimalist) -->
+    <nav class="fixed top-0 left-0 right-0 z-50 p-6 glass-card bg-opacity-70 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold text-white text-glow">BKB // DS</h1>
+            <a href="#contact" class="px-4 py-2 text-sm font-medium rounded-full border border-gray-600 hover:border-cyan-400 transition duration-300">
+                Contact
+            </a>
+        </div>
+    </nav>
+
+    <!-- 1. Hero Section (Full Screen & Immersive) -->
+    <section id="hero" class="relative h-screen flex items-center justify-center p-4">
+        <div class="neural-bg"></div>
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center z-10 pt-20">
+            <!-- Left Content -->
+            <div class="text-left space-y-6 fade-in" style="transition-delay: 0.1s;">
+                <p class="text-sm tracking-widest uppercase text-cyan-400">Hello, I'm</p>
+                <h2 class="text-6xl sm:text-7xl font-extrabold leading-tight text-white text-glow">
+                    BISHNU KUMAR BANIYA
+                </h2>
+                <div class="min-h-16">
+                    <span id="typing-text" class="text-3xl sm:text-4xl font-light text-gray-300"></span>
+                    <span class="typing-cursor text-3xl sm:text-4xl text-cyan-400">|</span>
+                </div>
+                
+                <a href="#experience" class="inline-block px-8 py-4 bg-cyan-600 hover:bg-cyan-500 text-black font-bold rounded-full transition duration-300 cta-pulse">
+                    View My Work
+                </a>
+            </div>
+
+            <!-- Right Photo (Now includes the uploaded image) -->
+            <div class="flex justify-center items-center fade-in" style="transition-delay: 0.3s;">
+                <div class="w-64 h-64 md:w-80 md:h-80 bg-gray-900 rounded-full border border-cyan-400 border-glow-md flex items-center justify-center overflow-hidden p-2">
+                    <!-- 
+                        NOTE: The image uploaded by the user is referenced here. 
+                        In a real deployment, you must replace the placeholder image URL 
+                        with the actual publicly hosted URL or the base64 data for the 
+                        'cover photo ..link.png' image.
+                    -->
+                    <img 
+                        src="cover photo ..link.png" 
+                        data-original-src="uploaded:cover photo ..link.png-117beaa9-fba1-46da-a0d0-b1a89d2a118d"
+                        alt="Bishnu Kumar Baniya Professional Headshot"
+                        class="w-full h-full object-cover rounded-full transition duration-500 hover:scale-105"
+                    >
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <a href="#about" class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-cyan-400 scroll-bounce z-10" aria-label="Scroll Down">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-down"><polyline points="7 13 12 18 17 13"></polyline><polyline points="7 6 12 11 17 6"></polyline></svg>
+        </a>
+    </section>
+
+    <main class="max-w-7xl mx-auto p-4 md:p-8 space-y-24">
+
+        <!-- 2. Profile & Expertise -->
+        <section id="about" class="pt-24">
+            <h3 class="text-3xl font-bold mb-12 text-cyan-400">// 01. ABOUT & SKILLS</h3>
+            
+            <div class="grid lg:grid-cols-3 gap-12">
+                <!-- Left Column: Profile -->
+                <div class="lg:col-span-1 space-y-6 fade-in">
+                    <h4 class="text-2xl font-semibold mb-4">Profile Summary</h4>
+                    <p class="text-gray-400 leading-relaxed">
+                        Final-year B.Tech student with expertise in **Data Science, Machine Learning, and Data Analytics**. Skilled in **Python, SQL,** and key libraries like **Pandas, Scikit-learn, and Matplotlib**. Experienced in end-to-end ML project development, data preprocessing, EDA, and model deployment using Stream lit and Flask. Adept at deriving actionable insights from complex data and presenting them through clear visualizations. Multilingual communicator fluent in English, Nepali, Hindi, and Bhojpuri. Eager to contribute to data-driven solutions in a forward-thinking organization.
+                    </p>
+                    <div class="mt-4 p-4 rounded-lg bg-gray-800 border border-cyan-700">
+                        <p class="text-sm font-semibold text-cyan-400">Interpersonal Skills:</p>
+                        <ul class="list-disc list-inside ml-2 text-gray-400 text-sm">
+                            <li>Analytical Thinking</li>
+                            <li>Data-Driven Decision Making</li>
+                            <li>Initiative and Self-Motivation</li>
+                            <li>Collaboration Across Teams</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right Column: Expertise Grid -->
+                <div class="lg:col-span-2">
+                    <h4 class="text-2xl font-semibold mb-6">Technical Expertise</h4>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-6">
+                        <!-- Skill Card 1: AI/ML -->
+                        <div class="glass-card p-4 rounded-xl text-center fade-in" style="transition-delay: 0.2s;">
+                            <div class="text-cyan-400 mb-2 mx-auto">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-brain mx-auto"><path d="M12 5a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M12 17a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/><path d="M14 8h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2z"/><path d="M12 5V2m0 20v-3m8.5-5.5L18 10.5M3.5 8.5L6 10.5m-3-4l3 2m15-2l-3 2"/></svg>
+                            </div>
+                            <p class="font-medium text-white">AI & Machine Learning</p>
+                            <p class="text-xs text-gray-500">Scikit-learn, Flask</p>
+                        </div>
+
+                        <!-- Skill Card 2: Programming -->
+                        <div class="glass-card p-4 rounded-xl text-center fade-in" style="transition-delay: 0.3s;">
+                            <div class="text-cyan-400 mb-2 mx-auto">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code-2 mx-auto"><polyline points="18 16 22 12 18 8"/><polyline points="6 8 2 12 6 16"/><line x1="10" x2="14" y1="18" y2="6"/></svg>
+                            </div>
+                            <p class="font-medium text-white">Programming</p>
+                            <p class="text-xs text-gray-500">Python, R, SQL</p>
+                        </div>
+
+                        <!-- Skill Card 3: Data Analysis -->
+                        <div class="glass-card p-4 rounded-xl text-center fade-in" style="transition-delay: 0.4s;">
+                            <div class="text-cyan-400 mb-2 mx-auto">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-area-chart mx-auto"><path d="M3 3v18h18"/><path d="M7 12v5"/><path d="M12 10v7"/><path d="M17 5v12"/></svg>
+                            </div>
+                            <p class="font-medium text-white">Data Analysis</p>
+                            <p class="text-xs text-gray-500">Pandas, NumPy, EDA</p>
+                        </div>
+                        
+                        <!-- Skill Card 4: Data Visualization -->
+                        <div class="glass-card p-4 rounded-xl text-center fade-in" style="transition-delay: 0.5s;">
+                            <div class="text-cyan-400 mb-2 mx-auto">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pie-chart mx-auto"><path d="M21.21 15.82A10 10 0 1 0 12 2v10z"/><path d="M12 2v10h10"/></svg>
+                            </div>
+                            <p class="font-medium text-white">Data Visualization</p>
+                            <p class="text-xs text-gray-500">PowerBI, Tableau, Seaborn</p>
+                        </div>
+
+                        <!-- Skill Card 5: Databases -->
+                        <div class="glass-card p-4 rounded-xl text-center fade-in" style="transition-delay: 0.6s;">
+                            <div class="text-cyan-400 mb-2 mx-auto">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-database mx-auto"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/></svg>
+                            </div>
+                            <p class="font-medium text-white">Databases</p>
+                            <p class="text-xs text-gray-500">MySQL, SQLite</p>
+                        </div>
+                        
+                        <!-- Skill Card 6: Tools & Platforms -->
+                        <div class="glass-card p-4 rounded-xl text-center fade-in" style="transition-delay: 0.7s;">
+                            <div class="text-cyan-400 mb-2 mx-auto">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tool mx-auto"><path d="M15 11l-8 8"/><path d="M18 13l-4 4"/><path d="M3 21h2l14-14v-2c0-1.1-.9-2-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2z"/></svg>
+                            </div>
+                            <p class="font-medium text-white">Tools & Platforms</p>
+                            <p class="text-xs text-gray-500">VS Code, Git, Flask</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Divider -->
+        <hr class="border-gray-800 border-glow-md">
+
+        <!-- 3. Work Experience (Interactive Timeline) -->
+        <section id="experience" class="pt-24">
+            <h3 class="text-3xl font-bold mb-16 text-cyan-400">// 02. CAREER TRAJECTORY</h3>
+
+            <div class="relative max-w-4xl mx-auto">
+                <!-- Timeline Line -->
+                <div class="timeline-line hidden md:block"></div>
+
+                <!-- Timeline Items Container -->
+                <div class="space-y-16">
+                    <!-- Job Entry 1: Excellence Technologies (Right Side on Desktop, Standard on Mobile) -->
+                    <div class="relative md:grid md:grid-cols-2 md:gap-12 timeline-item timeline-item-right fade-in">
+                        <div class="md:col-span-1 md:col-start-2">
+                            <div class="glass-card p-6 rounded-xl space-y-3">
+                                <div class="flex items-center space-x-3 mb-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                                    <h4 class="text-lg font-bold text-white">ML INTERN</h4>
+                                </div>
+                                <p class="text-sm font-semibold text-gray-300">Excellence Technologies, Mohali</p>
+                                <p class="text-xs text-gray-500">June 2024 - July 2024 (PARTIAL)</p>
+                                <ul class="list-disc list-inside text-sm text-gray-400 space-y-1 ml-4">
+                                    <li>Built and trained supervised learning models using Python and Scikit-learn.</li>
+                                    <li>Performed data preprocessing, feature selection, and model evaluation.</li>
+                                    <li>Deployed ML models using Flask for real-time predictions.</li>
+                                    <li>Collaborated on team projects simulating real-world business problems.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- Timeline Dot -->
+                        <div class="absolute w-4 h-4 rounded-full bg-cyan-500 border-2 border-cyan-200 border-glow-md top-6 md:left-1/2 md:-translate-x-1/2 -left-6 transform translate-x-1/2"></div>
+                    </div>
+
+                    <!-- Job Entry 2: Cyber Core Technologies (Left Side on Desktop, Standard on Mobile) -->
+                    <div class="relative md:grid md:grid-cols-2 md:gap-12 timeline-item timeline-item-left fade-in">
+                        <div class="md:col-span-1">
+                            <div class="glass-card p-6 rounded-xl space-y-3">
+                                <div class="flex items-center space-x-3 mb-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M12 10V2"/><path d="M12 2a4 4 0 0 1 4 4v4h-8v-4a4 4 0 0 1 4-4z"/></svg>
+                                    <h4 class="text-lg font-bold text-white">Data Science INTERN</h4>
+                                </div>
+                                <p class="text-sm font-semibold text-gray-300">Cyber Core Technologies, Mohali</p>
+                                <p class="text-xs text-gray-500">July 2025 - Aug 2025 (PARTIAL)</p>
+                                <ul class="list-disc list-inside text-sm text-gray-400 space-y-1 ml-4">
+                                    <li>Conducted exploratory data analysis (EDA) and built visual dashboards.</li>
+                                    <li>Worked on predictive analytics projects using Pandas, NumPy, and Matplotlib.</li>
+                                    <li>Cleaned and transformed raw datasets for insights and model readiness.</li>
+                                    <li>Gained exposure to end-to-end data science workflows from data collection to model deployment.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- Timeline Dot -->
+                        <div class="absolute w-4 h-4 rounded-full bg-cyan-500 border-2 border-cyan-200 border-glow-md top-6 md:left-1/2 md:-translate-x-1/2 -left-6 transform translate-x-1/2"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Divider -->
+        <hr class="border-gray-800 border-glow-md">
+
+        <!-- 4. Impact & Achievements -->
+        <section id="achievements" class="pt-24">
+            <h3 class="text-3xl font-bold mb-12 text-cyan-400">// 03. KEY ACHIEVEMENTS</h3>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1: Competitive Success -->
+                <div class="glass-card p-8 rounded-xl space-y-3 text-center fade-in">
+                    <div class="text-cyan-400 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trophy mx-auto"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14h4"/><path d="M12 17v5"/><path d="M21 10c-3.12 0-5.63-2.18-7.39-3.41C12.56 5.8 11.44 5.8 10.39 6.59 8.63 7.82 6.12 10 3 10c-1.65 0-3 1.35-3 3v5h24v-5c0-1.65-1.35-3-3-3z"/></svg>
+                    </div>
+                    <p class="text-5xl font-extrabold text-white text-glow">1st Rank</p>
+                    <p class="text-sm text-gray-400">Achieved first place in the highly competitive **District Quiz Competition**.</p>
+                </div>
+
+                <!-- Card 2: Academic Excellence -->
+                <div class="glass-card p-8 rounded-xl space-y-3 text-center fade-in" style="transition-delay: 0.2s;">
+                    <div class="text-cyan-400 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-graduation-cap mx-auto"><path d="M21.42 10.92a1.45 1.45 0 0 0-.8-2.03l-8.6-4.2a1.53 1.53 0 0 0-1.72 0l-8.6 4.2a1.45 1.45 0 0 0-.8 2.03l1.84 5.2a2 2 0 0 0 1.5 1.47l.45.06"/><path d="M12 12V3.5l-8.6 4.2"/><path d="M3 15h18"/><path d="m19 10-7 3-7-3"/></svg>
+                    </div>
+                    <p class="text-5xl font-extrabold text-white text-glow">83% Score</p>
+                    <p class="text-sm text-gray-400">Secured a **merit-based scholarship** for academic excellence in Secondary Examination.</p>
+                </div>
+
+                <!-- Card 3: Project Innovation -->
+                <div class="glass-card p-8 rounded-xl space-y-3 text-center fade-in" style="transition-delay: 0.4s;">
+                    <div class="text-cyan-400 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap-event mx-auto"><path d="M19.4 12.6l-3.3-3.3c-.6-.6-1.5-.6-2.1 0l-3.3 3.3c-.6.6-.6 1.5 0 2.1l3.3 3.3c.6.6 1.5.6 2.1 0l3.3-3.3c.6-.6.6-1.5 0-2.1z"/><path d="M17 19h-1c-1.1 0-2-.9-2-2v-2c0-1.1.9-2 2-2h1"/><path d="M12 22a7.6 7.6 0 0 1-5-2"/><path d="M7 19.8c-2.4-.4-4-2.5-4-5V10c0-1.1.9-2 2-2h14c1.1 0 2 .9 2 2v4.8c0 2.5-1.6 4.6-4 5"/><path d="M15 16h2"/></svg>
+                    </div>
+                    <p class="text-5xl font-extrabold text-white text-glow">AI Project</p>
+                    <p class="text-sm text-gray-400">Developed a prototype for an **AI-Based Multi-Disease Diagnosis** system.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Divider -->
+        <hr class="border-gray-800 border-glow-md">
+
+        <!-- 5. Education & Certification -->
+        <section id="education" class="pt-24">
+            <h3 class="text-3xl font-bold mb-12 text-cyan-400">// 04. EDUCATION & CERTIFICATION</h3>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Left Column: Education -->
+                <div class="space-y-8 fade-in">
+                    <h4 class="text-2xl font-semibold border-b border-cyan-800 pb-2">Education History</h4>
+                    
+                    <!-- GNA University -->
+                    <div class="glass-card p-6 rounded-xl border-l-4 border-cyan-500 hover:border-l-8 transition-all duration-300">
+                        <p class="text-lg font-bold">BACHELOR OF COMPUTER SCIENCE AND ENGINEERING (Pursuing)</p>
+                        <p class="text-md text-cyan-400 mb-2">GNA University, Phagwara, Punjab</p>
+                        <p class="text-sm text-gray-500 mb-3">June 2022 - Present</p>
+                        <p class="text-sm text-gray-400">Focus on data analysis and machine learning techniques using Python, SQL, and Scikit-learn to build predictive models.</p>
+                    </div>
+
+                    <!-- Secondary Examinations -->
+                    <div class="glass-card p-6 rounded-xl border-l-4 border-gray-600 hover:border-l-8 transition-all duration-300">
+                        <p class="text-lg font-bold">SENIOR SECONDARY EXAMINATION, NEB</p>
+                        <p class="text-md text-gray-300 mb-2">Annapurna Model College, Butwal</p>
+                        <p class="text-sm text-gray-500">April 2020 - March 2021 | Achieved 75%</p>
+                    </div>
+                </div>
+
+                <!-- Right Column: Certification & Projects -->
+                <div class="space-y-8 fade-in" style="transition-delay: 0.3s;">
+                    <h4 class="text-2xl font-semibold border-b border-cyan-800 pb-2">Certifications & Projects</h4>
+                    
+                    <!-- Certifications -->
+                    <div class="space-y-4">
+                        <div class="glass-card p-4 rounded-lg flex items-center space-x-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-award text-yellow-400"><circle cx="12" cy="8" r="7"/><path d="M8.21 13.89 7 22l5-3 5 3-1.21-8.11"/></svg>
+                            <p class="text-md font-medium">AWS Academy - Machine Learning Foundations</p>
+                        </div>
+                        <div class="glass-card p-4 rounded-lg flex items-center space-x-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-award text-yellow-400"><circle cx="12" cy="8" r="7"/><path d="M8.21 13.89 7 22l5-3 5 3-1.21-8.11"/></svg>
+                            <p class="text-md font-medium">AWS Academy - Data Center Technician</p>
+                        </div>
+                        <div class="glass-card p-4 rounded-lg flex items-center space-x-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-award text-yellow-400"><circle cx="12" cy="8" r="7"/><path d="M8.21 13.89 7 22l5-3 5 3-1.21-8.11"/></svg>
+                            <p class="text-md font-medium">Data Analytics Job Simulation - Forage</p>
+                        </div>
+                    </div>
+
+                    <!-- Projects -->
+                    <div class="space-y-4">
+                        <h5 class="text-xl font-semibold text-cyan-400">Featured Projects:</h5>
+                        <div class="glass-card p-4 rounded-lg flex items-center space-x-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rocket text-purple-400"><path d="M12.5 21a2.5 2.5 0 0 0-2.5-2.5h-1a2.5 2.5 0 0 0-2.5 2.5v1h6v-1z"/><path d="M21 11H3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2z"/><path d="m19 11-7-8-7 8"/></svg>
+                            <p class="text-md font-medium">AI-BASED MULTI-DISEASE DIAGNOSIS</p>
+                        </div>
+                        <div class="glass-card p-4 rounded-lg flex items-center space-x-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle text-purple-400"><path d="M7.9 20.9A10.5 10.5 0 0 1 12 21c-4.4 0-8-3.6-8-8 0-4.4 3.6-8 8-8s8 3.6 8 8c0 2.4-1 4.5-2.6 6.1L22 22z"/></svg>
+                            <p class="text-md font-medium">MENTAL HEALTH CHATBOT</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Divider -->
+        <hr class="border-gray-800 border-glow-md">
+
+        <!-- 6. Contact & Call to Action -->
+        <section id="contact" class="py-24 text-center">
+            <h3 class="text-3xl font-bold mb-6 text-cyan-400">// 05. GET IN TOUCH</h3>
+
+            <div class="max-w-3xl mx-auto space-y-8 fade-in">
+                <p class="text-5xl md:text-6xl font-extrabold leading-snug text-white text-glow">
+                    Have a project in mind or want to collaborate?
+                </p>
+                <p class="text-xl text-gray-400">
+                    I'm currently focused on data science challenges and open to discussing new opportunities or speaking engagements.
+                </p>
+
+                <!-- Contact Links -->
+                <div class="flex justify-center space-x-6 pt-4">
+                    <a href="mailto:akashbaniya7@gmail.com" class="text-cyan-400 hover:text-white transition duration-300 transform hover:scale-110" aria-label="Email Bishnu">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail mx-auto"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.83 1.83 0 0 1-2.06 0L2 7"/></svg>
+                    </a>
+                    <a href="tel:+919236817509" class="text-cyan-400 hover:text-white transition duration-300 transform hover:scale-110" aria-label="Call Bishnu">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone mx-auto"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    </a>
+                    <a href="https://linkedin.com/in/bishnukumarbaniya" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-white transition duration-300 transform hover:scale-110" aria-label="LinkedIn Profile">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                </div>
+
+                <!-- Final CTA Button -->
+                <a href="mailto:akashbaniya7@gmail.com?subject=Hello%20Bishnu%20-%20Opportunity%20from%20Portfolio" class="inline-block px-10 py-5 bg-cyan-600 hover:bg-cyan-500 text-black text-lg font-bold rounded-full transition duration-300 cta-pulse mt-8">
+                    Say Hello
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="p-6 text-center text-gray-600 border-t border-gray-800">
+        <p class="text-sm">Designed & Developed with <span class="text-cyan-400">Intelligence</span> | Bishnu Kumar Baniya &copy; 2024</p>
+    </footer>
+
+    <script>
+        // --- 1. Typing Animation Script ---
+        const phrases = [
+            "Data Science Student & ML Enthusiast.",
+            "Skilled in Python, SQL, and Scikit-learn.",
+            "Adept at Data Analysis and Visualization.",
+            "Eager to contribute to data-driven solutions."
+        ];
+        const typingTextElement = document.getElementById('typing-text');
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        
+        function type() {
+            const currentPhrase = phrases[phraseIndex];
+            const displayChar = isDeleting
+                ? currentPhrase.substring(0, charIndex - 1)
+                : currentPhrase.substring(0, charIndex + 1);
+
+            typingTextElement.textContent = displayChar;
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                // Done typing, start waiting, then deleting
+                setTimeout(() => isDeleting = true, 1500);
+            } else if (isDeleting && charIndex === 0) {
+                // Done deleting, move to next phrase
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+            }
+
+            const typingSpeed = isDeleting ? 50 : (charIndex === currentPhrase.length ? 1500 : 100);
+            charIndex += isDeleting ? -1 : 1;
+            
+            setTimeout(type, isDeleting ? 50 : 100);
+        }
+
+        // --- 2. Scroll Animation Script (Intersection Observer) ---
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.2 // Trigger when 20% of the element is visible
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    // Optional: Stop observing once it's visible
+                    // observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Start the typing animation
+            type();
+
+            // Observe all elements that should fade in
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+
+            // --- 3. Smooth Scroll for CTA ---
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // 4. Image Replacement (for the uploaded file)
+            // This is a common pattern to handle image uploads in this environment.
+            const profileImage = document.querySelector('img[data-original-src]');
+            if (profileImage) {
+                const originalSrc = profileImage.getAttribute('data-original-src');
+                // Check if the original source is available from the platform
+                if (originalSrc.startsWith('uploaded:')) {
+                    // In a live environment, this is where the image URL would be fetched or base64 encoded.
+                    // Since the base64 data for the uploaded file is not directly available in the code,
+                    // we show the placeholder. A real application would fetch the image data 
+                    // and set the src attribute here.
+                    console.log('Profile image placeholder is active. Replace src with image data.');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
